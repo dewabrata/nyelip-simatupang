@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NYELIP! Terobos Macet TB Simatupang</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="aset/ikon-32.png" />
+  <style>
+    @font-face {
+      font-family: Overpass;
+      src: url(aset/huruf-overpass.woff2) format("woff2");
+      font-weight: 400 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Overpass Mono";
+      src: url(aset/huruf-mono.woff2) format("woff2");
+      font-weight: 400 700;
+      font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Exact original SVG symbol dictionary from insyntive.com/tbsimatupang -->
+  <svg class="kamus" aria-hidden="true" focusable="false">
+    <symbol id="i-atas" viewBox="0 0 24 24"><path d="M12 1.6 20.6 11h-5.4v11.4H8.8V11H3.4z"/></symbol>
+    <symbol id="i-kiri" viewBox="0 0 24 24"><path transform="rotate(-45 12 12)" d="M12 1.6 20.6 11h-5.4v11.4H8.8V11H3.4z"/></symbol>
+    <symbol id="i-kanan" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" d="M12 1.6 20.6 11h-5.4v11.4H8.8V11H3.4z"/></symbol>
+    <symbol id="i-lurus" viewBox="0 0 24 24"><path d="M12 1.6 20.6 11h-5.4v11.4H8.8V11H3.4z"/></symbol>
+    <symbol id="i-putar" viewBox="0 0 24 24"><path d="M6.6 13.4V10a5.4 5.4 0 0 1 10.8 0v12.2" fill="none" stroke="currentColor" stroke-width="4.6"/><path d="M.6 12h12L6.6 20z"/></symbol>
+    <symbol id="i-pulang" viewBox="0 0 24 24"><path d="M12 2.4 1.8 11.6h3V21h5.4v-6h3.6v6h5.4v-9.4h3z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m8.5 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-jeda" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></symbol>
+    <symbol id="i-suara" viewBox="0 0 24 24"><path d="M2.6 8.8v6.4h4.2l5.8 4.6V4.2L6.8 8.8z"/><path d="M15.6 8.4a5 5 0 0 1 0 7.2M18.4 5.4a9.3 9.3 0 0 1 0 13.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bisu" viewBox="0 0 24 24"><path d="M2.6 8.8v6.4h4.2l5.8 4.6V4.2L6.8 8.8z"/><path d="m16 9.4 5.4 5.4M21.4 9.4 16 14.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-papan" viewBox="0 0 24 24"><path d="M2.4 12.6h5.8V21H2.4zM9.1 4h5.8v17H9.1zM15.8 15h5.8v6h-5.8z"/></symbol>
+    <symbol id="i-tanya" viewBox="0 0 24 24"><path d="M8.2 8.6a4 4 0 1 1 6 3.5c-1.5.9-2.2 1.6-2.2 3.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="12" cy="19.4" r="1.8"/></symbol>
+    <symbol id="i-bagi" viewBox="0 0 24 24"><path d="M12 15V3.4M7.2 7.8 12 3l4.8 4.8M5 12.4V20.6h14v-8.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ulang" viewBox="0 0 24 24"><path d="M19.8 13.4A8 8 0 1 1 17.6 6.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20.8 1.8v7.8H13z"/></symbol>
+    <symbol id="i-tutup" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-selip" viewBox="0 0 64 64"><rect x="5" y="8" width="17" height="25" rx="4.5" opacity=".5"/><rect x="42" y="33" width="17" height="25" rx="4.5" opacity=".5"/><path d="M19 60V49.5C19 38 45 34 45 21.5V17" fill="none" stroke="currentColor" stroke-width="8.5"/><path d="M45 2 59 18.5H31z"/></symbol>
+  </svg>
+
+  <canvas id="game-canvas"></canvas>
+
+  <!-- MENU UTAMA (EXACT ORIGINAL NYELIP! STRUCTURE) -->
+  <main id="screen-menu" class="layar">
+    <div class="menu-isi">
+      <picture class="pemandangan">
+        <source media="(min-aspect-ratio: 1/1) and (min-width: 500px)" srcset="aset/hero-lebar.webp" type="image/webp" />
+        <img id="hero-img" src="aset/hero.webp" alt="" draggable="false" />
+      </picture>
+
+      <header class="menu-atas">
+        <div class="gantri" aria-hidden="true"></div>
+        <div class="rambu rambu-judul">
+          <h1><svg aria-hidden="true"><use href="#i-selip"/></svg>NYELIP!</h1>
+          <nav class="rute-pilih" id="city-selector" aria-label="Pilih rute">
+            <button type="button" data-city="simatupang" aria-current="page"><b>Jakarta</b><small>Simatupang</small></button>
+            <button type="button" data-city="kopo"><b>Bandung</b><small>Kopo</small></button>
+            <button type="button" data-city="surabaya"><b>Surabaya</b><small>Tunjungan</small></button>
+            <button type="button" data-city="medan"><b>Medan</b><small>Binjai</small><i>BARU</i></button>
+          </nav>
+        </div>
+        <div class="vms" id="vms">
+          <div class="led"><span class="led-diam" id="led-menu">LEBAK BULUS &rarr; PASAR REBO &bull; TEROBOS MACET JAM PULANG</span></div>
+        </div>
+      </header>
+
+      <section class="garasi" aria-roledescription="korsel" aria-label="Pilih kendaraan">
+        <ul class="motor-geser" id="motor-geser" tabindex="0" aria-label="Geser buat ganti kendaraan">
+          <li class="motor anyar" data-id="box-insyntive"><img src="aset/menu-box-insyntive.webp" alt="" draggable="false" /><div class="motor-info"><h2>Mobil Box INSYNTIVE</h2><p>Muatan: laptop, kopi, deadline.</p><dl><dt>Ngebut</dt><dd style="--n:2">2/10</dd><dt>Tarikan</dt><dd style="--n:2">2/10</dd><dt>Lincah</dt><dd style="--n:1">1/10</dd><dt>Tahan senggol</dt><dd style="--n:8">8/10</dd></dl></div></li>
+          <li class="motor anyar" data-id="box-mmbguy"><img src="aset/menu-box-mmbguy.webp" alt="" draggable="false" /><div class="motor-info"><h2>Mobil Box MMBGUY</h2><p>Nasi kotak. Harus nyampe sebelum dingin.</p><dl><dt>Ngebut</dt><dd style="--n:3">3/10</dd><dt>Tarikan</dt><dd style="--n:3">3/10</dd><dt>Lincah</dt><dd style="--n:1">1/10</dd><dt>Tahan senggol</dt><dd style="--n:7">7/10</dd></dl></div></li>
+          <li class="motor anyar" data-id="box-kokodes"><img src="aset/menu-box-kokodes.webp" alt="" draggable="false" /><div class="motor-info"><h2>Mobil Box KOKODES</h2><p>Isinya telor. Klakson, nanti dikasih jalan.</p><dl><dt>Ngebut</dt><dd style="--n:2">2/10</dd><dt>Tarikan</dt><dd style="--n:2">2/10</dd><dt>Lincah</dt><dd style="--n:1">1/10</dd><dt>Tahan senggol</dt><dd style="--n:9">9/10</dd></dl></div></li>
+          <li class="motor anyar" data-id="excavator"><img src="aset/menu-excavator.webp" alt="" draggable="false" /><div class="motor-info"><h2>Excavator</h2><p>Klakson = ayun lengan. Langsung pada minggir.</p><dl><dt>Ngebut</dt><dd style="--n:1">1/10</dd><dt>Tarikan</dt><dd style="--n:1">1/10</dd><dt>Lincah</dt><dd style="--n:1">1/10</dd><dt>Tahan senggol</dt><dd style="--n:10">10/10</dd></dl></div></li>
+          <li class="motor anyar" data-id="dozer"><img src="aset/menu-dozer.webp" alt="" draggable="false" /><div class="motor-info"><h2>Dozer</h2><p>Macet? Tinggal didorong ke pinggir.</p><dl><dt>Ngebut</dt><dd style="--n:1">1/10</dd><dt>Tarikan</dt><dd style="--n:1">1/10</dd><dt>Lincah</dt><dd style="--n:1">1/10</dd><dt>Tahan senggol</dt><dd style="--n:10">10/10</dd></dl></div></li>
+          <li class="motor aktif" data-id="supra-fit"><img src="aset/menu-supra-fit.webp" alt="" draggable="false" /><div class="motor-info"><h2>Adnoh Arpus Tif</h2><p>Motor bapak. Irit, bandel, warisan.</p><dl><dt>Ngebut</dt><dd style="--n:4">4/10</dd><dt>Tarikan</dt><dd style="--n:4">4/10</dd><dt>Lincah</dt><dd style="--n:9">9/10</dd><dt>Tahan senggol</dt><dd style="--n:8">8/10</dd></dl></div></li>
+          <li class="motor" data-id="spacy"><img src="aset/menu-spacy.webp" alt="" draggable="false" /><div class="motor-info"><h2>Adnoh Ycaps</h2><p>Sein kiri belok kanan, siapa takut.</p><dl><dt>Ngebut</dt><dd style="--n:4">4/10</dd><dt>Tarikan</dt><dd style="--n:4">4/10</dd><dt>Lincah</dt><dd style="--n:8">8/10</dd><dt>Tahan senggol</dt><dd style="--n:8">8/10</dd></dl></div></li>
+          <li class="motor" data-id="beat"><img src="aset/menu-beat.webp" alt="" draggable="false" /><div class="motor-info"><h2>Adnoh Taeb</h2><p>Motor sejuta umat. Celah sekecil apa pun masuk.</p><dl><dt>Ngebut</dt><dd style="--n:4">4/10</dd><dt>Tarikan</dt><dd style="--n:5">5/10</dd><dt>Lincah</dt><dd style="--n:10">10/10</dd><dt>Tahan senggol</dt><dd style="--n:6">6/10</dd></dl></div></li>
+          <li class="motor" data-id="ninja"><img src="aset/menu-ninja.webp" alt="" draggable="false" /><div class="motor-info"><h2>Ikasawak Ajnin 250R</h2><p>Ganteng dulu, urusan macet belakangan.</p><dl><dt>Ngebut</dt><dd style="--n:8">8/10</dd><dt>Tarikan</dt><dd style="--n:7">7/10</dd><dt>Lincah</dt><dd style="--n:6">6/10</dd><dt>Tahan senggol</dt><dd style="--n:6">6/10</dd></dl></div></li>
+          <li class="motor" data-id="ducati"><img src="aset/menu-ducati.webp" alt="" draggable="false" /><div class="motor-info"><h2>Itacud Elaginap V4</h2><p>Kenceng banget, sampai mentok bemper Aznava.</p><dl><dt>Ngebut</dt><dd style="--n:10">10/10</dd><dt>Tarikan</dt><dd style="--n:10">10/10</dd><dt>Lincah</dt><dd style="--n:5">5/10</dd><dt>Tahan senggol</dt><dd style="--n:5">5/10</dd></dl></div></li>
+          <li class="motor" data-id="scoopy"><img src="aset/menu-scoopy.webp" alt="" draggable="false" /><div class="motor-info"><h2>Adnoh Ypoocs</h2><p>Imut di foto, galak di jalan.</p><dl><dt>Ngebut</dt><dd style="--n:4">4/10</dd><dt>Tarikan</dt><dd style="--n:4">4/10</dd><dt>Lincah</dt><dd style="--n:10">10/10</dd><dt>Tahan senggol</dt><dd style="--n:6">6/10</dd></dl></div></li>
+          <li class="motor" data-id="nmax"><img src="aset/menu-nmax.webp" alt="" draggable="false" /><div class="motor-info"><h2>Ahamay XAMN</h2><p>Lebar, empuk, nyelipnya pakai doa.</p><dl><dt>Ngebut</dt><dd style="--n:6">6/10</dd><dt>Tarikan</dt><dd style="--n:5">5/10</dd><dt>Lincah</dt><dd style="--n:5">5/10</dd><dt>Tahan senggol</dt><dd style="--n:9">9/10</dd></dl></div></li>
+          <li class="motor" data-id="vespa"><img src="aset/menu-vespa.webp" alt="" draggable="false" /><div class="motor-info"><h2>Apsev Tnirps</h2><p>Santai aja, yang penting senja.</p><dl><dt>Ngebut</dt><dd style="--n:5">5/10</dd><dt>Tarikan</dt><dd style="--n:4">4/10</dd><dt>Lincah</dt><dd style="--n:7">7/10</dd><dt>Tahan senggol</dt><dd style="--n:7">7/10</dd></dl></div></li>
+          <li class="motor" data-id="rxking"><img src="aset/menu-rxking.webp" alt="" draggable="false" /><div class="motor-info"><h2>Ahamay Gnik-XR</h2><p>Trentenggg. Satu RW kebangun.</p><dl><dt>Ngebut</dt><dd style="--n:7">7/10</dd><dt>Tarikan</dt><dd style="--n:8">8/10</dd><dt>Lincah</dt><dd style="--n:7">7/10</dd><dt>Tahan senggol</dt><dd style="--n:7">7/10</dd></dl></div></li>
+          <li class="motor" data-id="klx"><img src="aset/menu-klx.webp" alt="" draggable="false" /><div class="motor-info"><h2>Ikasawak XLK 150</h2><p>Trotoar, galian, polisi tidur: mainannya.</p><dl><dt>Ngebut</dt><dd style="--n:5">5/10</dd><dt>Tarikan</dt><dd style="--n:6">6/10</dd><dt>Lincah</dt><dd style="--n:9">9/10</dd><dt>Tahan senggol</dt><dd style="--n:10">10/10</dd></dl></div></li>
+        </ul>
+        <button type="button" class="panah panah-kiri" id="btn-bike-prev" aria-label="Kendaraan sebelumnya"><i class="cap-baru" id="cap-baru">BARU</i><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button type="button" class="panah panah-kanan" id="btn-bike-next" aria-label="Kendaraan berikutnya"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        <form class="pandang" id="camera-toggle" autocomplete="off">
+          <fieldset>
+            <legend>Kamera</legend>
+            <div class="ruas">
+              <label><input type="radio" name="pandang-menu" value="chase" checked /><span>Dari belakang</span></label>
+              <label><input type="radio" name="pandang-menu" value="fpv" /><span>First person</span></label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+
+      <form class="mulai" id="form-mulai" autocomplete="off" novalidate>
+        <label class="plat" for="player-name">
+          <input id="player-name" type="text" maxlength="16" placeholder="KETIK NAMA LO" autocomplete="off" spellcheck="false" />
+          <span class="plat-label">Nama pengendara</span>
+        </label>
+        <button type="submit" class="gas" id="btn-start">
+          <i class="lampu lampu-merah"></i>
+          <i class="lampu lampu-kuning"></i>
+          <span class="lampu lampu-hijau"><b>GAS!</b></span>
+        </button>
+      </form>
+
+      <nav class="menu-tombol" aria-label="Menu lain">
+        <button type="button" class="tombol" id="btn-board"><svg aria-hidden="true"><use href="#i-papan"/></svg>Papan skor</button>
+        <button type="button" class="tombol" id="btn-how"><svg aria-hidden="true"><use href="#i-tanya"/></svg>Cara main</button>
+        <button type="button" class="tombol" id="btn-sound"><svg aria-hidden="true"><use id="menu-sound-ico" href="#i-suara"/></svg><span id="menu-sound-txt">Suara on</span></button>
+      </nav>
+
+      <footer class="kaki">
+        <p>Data peta &copy; OpenStreetMap contributors &bull; 4 Kota (Jakarta, Bandung, Surabaya, Medan) &bull; 15 Kendaraan (10 motor + Dozer, Excavator, 3 Mobil Box).</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- HUD DALAM GAME (EXACT ORIGINAL) -->
+  <section id="hud" class="hud hidden" aria-label="Panel jalan">
+    <div class="hud-tumpuk">
+      <div class="hud-atas">
+        <div class="hud-kiri">
+          <div class="jam" role="timer" aria-label="Waktu"><b id="h-menit">00</b><i>:</i><b id="h-detik">00</b><small id="h-persepuluh">,0</small></div>
+          <div class="poin"><b id="hud-score">12.000</b> poin</div>
+        </div>
+        <div class="kombo" id="hud-combo">
+          <b id="hud-combo-val">x0</b>
+          <span>KOMBO</span>
+          <i class="kombo-sisa"><i id="hud-combo-bar"></i></i>
+        </div>
+        <div class="hud-kanan">
+          <button type="button" class="bulat" id="btn-hud-sound" aria-label="Suara (M)"><svg aria-hidden="true"><use id="hud-sound-ico" href="#i-suara"/></svg></button>
+          <button type="button" class="bulat" id="btn-pause" aria-label="Jeda (P)"><svg aria-hidden="true"><use href="#i-jeda"/></svg></button>
+        </div>
+        <div class="rute" aria-hidden="true">
+          <div class="rute-garis"><u id="hud-progress"></u><i id="hud-dot"></i></div>
+          <div class="rute-nama" id="rute-nama" data-di="awal"><span id="hud-start-name">Lebak Bulus</span><b id="hud-landmark">Lebak Bulus</b><span id="hud-end-name">Pasar Rebo</span></div>
+        </div>
+      </div>
+
+      <!-- Rambu hijau pilih jalur (Jalan Tikus) -->
+      <div class="pilihan hidden" id="branch-prompt" role="group" aria-label="Pilih jalur">
+        <button type="button" class="rambu" id="btn-branch-left">
+          <svg aria-hidden="true"><use href="#i-kiri"/></svg>
+          <div>
+            <b id="branch-left-title">Jalan Tikus</b>
+            <small id="branch-left-desc">Sempit, lebih sepi</small>
+          </div>
+          <span class="pilihan-sisa"><i id="branch-timer-bar"></i></span>
+        </button>
+        <button type="button" class="rambu dipilih" id="btn-branch-straight">
+          <svg aria-hidden="true"><use href="#i-lurus"/></svg>
+          <div>
+            <b id="branch-straight-title">Lurus Utama</b>
+            <small id="branch-straight-desc">Lebar, macet</small>
+          </div>
+        </button>
+      </div>
+
+      <div class="hud-kabar">
+        <div class="kabar" id="toast-stack"></div>
+      </div>
+    </div>
+
+    <div class="petunjuk" id="petunjuk" data-jenis="maju"><p id="petunjuk-teks">Panah atas buat gas, kiri kanan buat belok. Bawah buat rem, spasi buat klakson.</p></div>
+
+    <!-- Virtual Thumbstick (bisa digeser pakai mouse/touch seperti aslinya) -->
+    <div class="stik" id="stik" aria-hidden="true"><i class="stik-maju"></i><i class="stik-ki"></i><i class="stik-ka"></i><b id="stik-tombol"></b><svg class="stik-jempol" viewBox="0 0 52 72"><path d="M9 72V31C9 13 15.5 4 26 4s17 9 17 27v41z" fill="#e9b593" stroke="#1b1a20" stroke-width="3"/><path d="M14.5 30C14.5 17 19 10 26 10s11.5 7 11.5 20c0 4-3.5 6-11.5 6s-11.5-2-11.5-6z" fill="#fff0e4"/><path d="M15 50c6.5 3 15.5 3 22 0M17 57.5c5.5 2.3 12.5 2.3 18 0" fill="none" stroke="#bd8560" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+
+    <!-- Bottom-center speedometer dengan indikator setang (otomatis sembunyi saat FPV!) -->
+    <div class="laju" role="group" aria-label="Kecepatan">
+      <div class="setang"><i id="h-arah"></i></div>
+      <b id="hud-speed">0</b>
+      <span>km/j</span>
+    </div>
+
+    <!-- Pedals REM & KLAKSON kanan bawah -->
+    <div class="pedal" id="pedal">
+      <button type="button" class="pedal-rem" data-touch="brake" aria-label="Rem"><span>REM</span></button>
+      <button type="button" class="pedal-klakson" data-touch="horn" aria-label="Klakson"><span>KLAKSON</span></button>
+    </div>
+  </section>
+
+  <!-- MENU JEDA DALAM GAME (#jeda "Minggir dulu" + PANEL SETELAN LIVE!) -->
+  <section id="screen-pause" class="layar tutup hidden" role="dialog" aria-modal="true" aria-labelledby="jeda-judul">
+    <div class="jeda-isi">
+      <div class="jeda-kiri">
+        <h2 class="jeda-judul" id="jeda-judul"><i aria-hidden="true">P</i>Minggir dulu</h2>
+        <button type="button" class="rambu rambu-tombol" id="btn-resume"><svg aria-hidden="true"><use href="#i-atas"/></svg><span>Lanjut</span></button>
+        <button type="button" class="rambu rambu-tombol" id="btn-restart-pause"><svg aria-hidden="true"><use href="#i-putar"/></svg><span>Ulang dari awal</span></button>
+        <button type="button" class="rambu rambu-tombol" id="btn-menu-pause"><svg aria-hidden="true"><use href="#i-pulang"/></svg><span>Menu</span></button>
+      </div>
+      <form class="setelan" id="setelan" autocomplete="off">
+        <fieldset>
+          <legend>Kamera</legend>
+          <div class="ruas">
+            <label><input type="radio" name="pandang-jeda" value="chase" checked /><span>Dari belakang</span></label>
+            <label><input type="radio" name="pandang-jeda" value="fpv" /><span>First person</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Rasa beloknya</legend>
+          <div class="ruas">
+            <label><input type="radio" name="peka" value="halus" /><span>Halus</span></label>
+            <label><input type="radio" name="peka" value="normal" checked /><span>Normal</span></label>
+            <label><input type="radio" name="peka" value="gesit" /><span>Gesit</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Kualitas gambar</legend>
+          <div class="ruas">
+            <label><input type="radio" name="kualitas" value="otomatis" checked /><span>Otomatis</span></label>
+            <label><input type="radio" name="kualitas" value="hemat" /><span>Hemat</span></label>
+            <label><input type="radio" name="kualitas" value="mentok" /><span>Mentok</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Musik</legend>
+          <div class="ruas">
+            <label><input type="radio" name="musik" value="1" checked /><span>Nyala</span></label>
+            <label><input type="radio" name="musik" value="0" /><span>Mati</span></label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+
+  <!-- STRUK HASIL (#hasil dengan printer .mesin & kertas .struk asli!) -->
+  <section id="screen-result" class="layar tutup hidden" aria-label="Hasil perjalanan">
+    <div class="hasil-isi">
+      <div class="cetak" id="cetak" tabindex="0">
+        <article class="kertas struk" id="struk"></article>
+      </div>
+      <div class="mesin" aria-hidden="true"><i></i></div>
+      <div class="hasil-tombol">
+        <button type="button" class="gas gas-kirim" id="btn-share-score"><span class="lampu lampu-hijau"><b>SALIN SKOR</b></span></button>
+        <div class="hasil-dua">
+          <button type="button" class="tombol" id="btn-play-again"><svg aria-hidden="true"><use href="#i-ulang"/></svg>MAIN LAGI</button>
+          <button type="button" class="tombol" id="btn-result-board"><svg aria-hidden="true"><use href="#i-papan"/></svg>PAPAN SKOR</button>
+        </div>
+        <div class="hasil-dua hasil-tipis">
+          <button type="button" class="tautan" id="btn-back-menu">Ganti kendaraan</button>
+          <button type="button" class="tautan" id="btn-result-how">Cara main</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPAN SKOR DIALOG (#papan) -->
+  <dialog id="screen-board" class="lembar" aria-labelledby="board-title">
+    <div class="lembar-isi">
+      <header class="lembar-kepala">
+        <h2 class="rambu rambu-kepala" id="board-title">Papan skor</h2>
+        <button type="button" class="bulat" id="btn-close-board" aria-label="Tutup"><svg aria-hidden="true"><use href="#i-tutup"/></svg></button>
+      </header>
+      <div class="kertas kertas-papan">
+        <div class="tab" role="tablist">
+          <button type="button" role="tab" id="tab-hari" aria-selected="true" data-tab="hari">HARI INI</button>
+          <button type="button" role="tab" id="tab-semua" aria-selected="false" data-tab="semua">SEPANJANG MASA</button>
+        </div>
+        <div class="papan-gulir">
+          <ol id="board-list"></ol>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- CARA MAIN DIALOG (#cara dengan ikon rambu SVG asli!) -->
+  <dialog id="screen-how" class="lembar" aria-labelledby="cara-judul">
+    <div class="lembar-isi">
+      <header class="lembar-kepala">
+        <h2 class="rambu rambu-kepala" id="cara-judul">Cara main</h2>
+        <button type="button" class="bulat" id="btn-close-how" aria-label="Tutup"><svg aria-hidden="true"><use href="#i-tutup"/></svg></button>
+      </header>
+      <div class="kertas kertas-cara">
+        <div class="cara-gulir">
+          <ul class="aturan" id="cara-isi"></ul>
+          <button type="button" class="cap-hitam" id="btn-close-how-bottom">PAHAM, TUTUP</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
